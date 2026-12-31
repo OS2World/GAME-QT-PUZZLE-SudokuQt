@@ -1,0 +1,31 @@
+<RCC>
+    <qresource prefix="/fig">
+        <file alias="sudoku">icons/sudoku.png</file>
+        <file alias="pause">icons/pause.png</file>
+        <file alias="play">icons/play.png</file>
+        <file alias="previous">icons/previous.png</file>
+        <file alias="stop">icons/stop.png</file>
+        <file alias="compute">icons/compute.png</file>
+        <file alias="grid">icons/grid.png</file>
+        <file alias="prev">icons/prev.png</file>
+        <file alias="shuffle">icons/shuffle.png</file>
+        <file alias="1">icons/1.png</file>
+        <file alias="2">icons/2.png</file>
+        <file alias="3">icons/3.png</file>
+        <file alias="4">icons/4.png</file>
+        <file alias="5">icons/5.png</file>
+        <file alias="6">icons/6.png</file>
+        <file alias="7">icons/7.png</file>
+        <file alias="8">icons/8.png</file>
+        <file alias="9">icons/9.png</file>
+        <file alias="plus">icons/plus.png</file>
+        <file alias="upload">icons/upload.png</file>
+        <file alias="calc">icons/calc.png</file>
+        <file alias="xxx">icons/xxx.png</file>
+        <file alias="minus">icons/minus.png</file>
+        <file alias="next">icons/next.png</file>
+        <file alias="mark">icons/mark.png</file>
+        <file alias="mute">icons/mute.png</file>
+        <file alias="music">icons/music.png</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,8 @@
+*.obj
+*.exe
+*.log
+run_test.cmd
+moc_*
+qrc_*
+ui_*.h
+*.moc

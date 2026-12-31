@@ -1,0 +1,45 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = $(EXTRAINC) -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG \
+           -I. -I$(QT)/include -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+           
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+OBJS = main.obj mainwindow.obj config.obj solver.obj moc_mainwindow.obj moc_solver.obj qrc_res.obj
+
+sudokuqt.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+.PHONY: qm
+qm:
+	@true
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+main.obj: main.cpp ui_mainwindow.h
+	g++ $(CXXFLAGS) -c -o $@ main.cpp
+
+mainwindow.obj: mainwindow.cpp ui_mainwindow.h
+	g++ $(CXXFLAGS) -c -o $@ mainwindow.cpp
+
+config.obj: config.cpp ui_mainwindow.h
+	g++ $(CXXFLAGS) -c -o $@ config.cpp
+
+solver.obj: solver.cpp ui_mainwindow.h
+	g++ $(CXXFLAGS) -c -o $@ solver.cpp
+
+moc_mainwindow.cpp: mainwindow.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_solver.cpp: solver.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+ui_mainwindow.h: mainwindow.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+qrc_res.cpp: res.qrc qm
+	$(QT)/bin/rcc.exe -name res res.qrc -o $@
