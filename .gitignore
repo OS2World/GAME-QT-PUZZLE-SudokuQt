@@ -6,3 +6,21 @@ moc_*
 qrc_*
 ui_*.h
 *.moc
+
+# OS/2 build output
+*.obj
+*.exe
+*.log
+*.qm
+moc_*
+qrc_*
+local.cmd
+run_test.cmd
+dist/
+gamedata/*/words
+gamedata/*/dice
+/boards/
+/src/themes/
+/src/lang/
+ui_*.h
+*.moc
